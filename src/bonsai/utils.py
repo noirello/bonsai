@@ -7,6 +7,17 @@ from bonsai._bonsai import (
     set_debug,
 )
 
+__all__ = [
+    "_unique_contains",
+    "escape_attribute_value",
+    "escape_filter_exp",
+    "get_tls_impl_name",
+    "get_vendor_info",
+    "has_krb5_support",
+    "set_connect_async",
+    "set_debug",
+]
+
 
 def escape_attribute_value(attrval: str) -> str:
     """
