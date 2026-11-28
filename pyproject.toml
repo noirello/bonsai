@@ -54,6 +54,21 @@ gevent = ['gevent (>=1.4.0)']
 tornado = ['tornado (>=5.1.1)']
 trio = ['trio (>=0.16.0)']
 
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "pytest-cov>=7.0",
+    "pytest-timeout>=2.3.0",
+    "codecov>=2.1.13",
+    "mypy>=2.4",
+    "pylint>=4.1.3",
+    "black>=26.10.1",
+    "sphinx>=8.0.0,<9.0.0",
+    "furo==2025.12.19",
+    "pydivert>=2.1,<3; sys_platform == 'win32'",
+    "delocate>=0.12,<0.13; sys_platform == 'darwin'",
+]
+
 [tool.cibuildwheel]
 test-requires = ["pytest", "pytest-timeout"]
 skip = "cp3??t-*"
@@ -80,21 +95,8 @@ config-settings = { "--build-option" = "build_ext --bundled-deps=/tmp/bonsai-dep
 test-command = "python -c 'import bonsai; print(bonsai.get_vendor_info())' && python -m pytest -v {project}/tests/test_bundled.py"
 
 [tool.poetry]
-requires-poetry = '>=2.0'
+requires-poetry = '>2.2'
 version = '1.5.5'
-
-[tool.poetry.group.dev.dependencies]
-pytest = "^9.2.0"
-pytest-cov = "^7.0.0"
-pytest-timeout = "^2.3.0"
-codecov = "2.1.13"
-sphinx = "^8.0.0"
-furo = "2025.12.19"
-pylint = "^4.1.3"
-mypy = "^2.4.1"
-black = "26.10.1"
-pydivert = { version = "^2.1", markers = "sys_platform == 'win32'" }
-delocate = { version = "^0.12", markers = "sys_platform == 'darwin'" }
 
 [tool.pytest.ini_options]
 markers = [
