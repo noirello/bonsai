@@ -1,5 +1,5 @@
 import re
-from typing import Any
+from typing import NoReturn
 
 from .errors import InvalidDN
 
@@ -136,6 +136,6 @@ class LDAPDN:
         )
 
     @rdns.setter
-    def rdns(self, value: Any = None) -> None:
-        """The tuple of relative distinguished names."""
+    def rdns(self, value: object) -> NoReturn:
+        """The tuple of relative distinguished names is read-only."""
         raise ValueError("RDNs attribute cannot be set.")
