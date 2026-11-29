@@ -13,9 +13,14 @@ Changed
    unless an explicit loop is provided.
 -  Async connections now wait only for the required read or write
    readiness, reducing idle wake-ups and CPU usage.
+-  Gevent LDAP operations now apply the timeout as an overall deadline across
+   partial responses instead of restarting it on every wake-up.
 -  Iterating over a paged search result with ``async for`` honours the
    auto_page_acquire and the timeout settings in every built-in async
    connection class.
+-  Custom asynchronous connection classes that support paged searches must
+   implement _search_iter_anext(), otherwise iteration raises TypeError
+   when the next page has to be acquired automatically.
 -  Consuming the buffer of ldapsearchiter no longer slices the list and
    no longer uses recursion for empty pages.
 -  Bundled wheels use the host CA bundle when the wheel ships its own
@@ -24,6 +29,8 @@ Changed
    LDAPEntry are now sent as raw bytes instead of their string form.
 -  The module is no longer tested with Python 3.10.
 -  Type annotations were modernised to PEP 585 and PEP 604 style.
+-  Increased the minimum required version of setuptools from 61 to 77.0.0.
+-  The macOS binary wheels require macOS 15 or newer.
 
 Added
 ~~~~~
@@ -32,10 +39,13 @@ Added
 -  Linux binary wheels for x86_64 (manylinux_2_28 and musllinux_1_2)
    with bundled OpenLDAP, Cyrus SASL (and mechanisms), MIT Kerberos and
    OpenSSL. (PR #116, thanks to @dexteradeus)
+-  Linux wheels compile the Cyrus SASL mechanisms into libldap: PLAIN,
+   ANONYMOUS, EXTERNAL, CRAM-MD5, DIGEST-MD5, SCRAM, NTLM and GSSAPI, without
+   requiring libsasl2-modules.
 -  Bundled OpenLDAP and OpenSSL for macOS binary wheels, with the exact
    versions and licences listed in `licenses/BUNDLED.txt`.
--  ServerUnknown exception for unresolvable hostnames.
-   (PR #115, thanks to @dexteradeus)
+-  ServerUnknown exception, a ConnectionError subclass, for unresolvable
+   hostnames with OpenLDAP 2.7 or newer. (PR #115, thanks to @dexteradeus)
 -  LDAPConnection._wants_write internal method for custom asynchronous
    connection implementations.
 -  Read-only timeout property for paged search iterators.
@@ -59,6 +69,8 @@ Fixed
    list of deleted keys.
 -  Stale failed operations in the pending operations queue.
 -  Password policy control parse failures not setting an exception.
+-  Cancelled or timed-out async waits now remove their I/O watchers and
+   timeout handlers.
 -  Numerous reference counting, cyclic GC and error path memory issues
    in the C extension.
 -  Working DIGEST-MD5 confidentiality layer with OpenSSL 3 in the bundled
