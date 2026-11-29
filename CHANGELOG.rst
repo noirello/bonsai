@@ -1,5 +1,72 @@
 Changelog
 ==========
+[1.6.0 - UNRELEASED]
+--------------------
+
+Changed
+~~~~~~~
+
+-  Releasing the GIL during blocking libldap calls of connect, bind and
+   TLS setup. (PR #108, thanks to @dexteradeus)
+-  AIOLDAPConnection and TornadoLDAPConnection no longer bind to an event
+   loop when they are created: operations run on the loop that awaits them,
+   unless an explicit loop is provided.
+-  Async connections now wait only for the required read or write
+   readiness, reducing idle wake-ups and CPU usage.
+-  Iterating over a paged search result with ``async for`` honours the
+   auto_page_acquire and the timeout settings in every built-in async
+   connection class.
+-  Consuming the buffer of ldapsearchiter no longer slices the list and
+   no longer uses recursion for empty pages.
+-  Bundled wheels use the host CA bundle when the wheel ships its own
+   OpenSSL.
+-  Values of bytearray, memoryview, and other buffer-protocol objects in an
+   LDAPEntry are now sent as raw bytes instead of their string form.
+-  The module is no longer tested with Python 3.10.
+-  Type annotations were modernised to PEP 585 and PEP 604 style.
+
+Added
+~~~~~
+
+-  Python 3.15 to the CI pipeline.
+-  Linux binary wheels for x86_64 (manylinux_2_28 and musllinux_1_2)
+   with bundled OpenLDAP, Cyrus SASL (and mechanisms), MIT Kerberos and
+   OpenSSL. (PR #116, thanks to @dexteradeus)
+-  Bundled OpenLDAP and OpenSSL for macOS binary wheels, with the exact
+   versions and licences listed in `licenses/BUNDLED.txt`.
+-  ServerUnknown exception for unresolvable hostnames.
+   (PR #115, thanks to @dexteradeus)
+-  LDAPConnection._wants_write internal method for custom asynchronous
+   connection implementations.
+-  Read-only timeout property for paged search iterators.
+-  is_bundled() module function for detecting installations with bundled
+   native libraries.
+-  Type stub file for the classes and functions of the C extension.
+-  Documentation for the binary wheels and a note about using the module
+   with uv on macOS. (PR #117, thanks to @senfomat)
+
+Fixed
+~~~~~
+
+-  Hang during asynchronous connect when the bind returned
+   `LDAP_X_CONNECTING`. (PR #111, thanks to @dexteradeus)
+-  Heap corruption on Windows after parsing the paged search response: the
+   cookie is now copied. (Issue #99, Issue #103)
+-  Slicing of the new parent's DN when renaming an entry. (Issue #105)
+-  LDAPValueList.extend with generators and other one-shot iterables leaving
+   the added and deleted lists unbalanced.
+-  Removing a non-existing key from an LDAPEntry no longer adds it to the
+   list of deleted keys.
+-  Stale failed operations in the pending operations queue.
+-  Password policy control parse failures not setting an exception.
+-  Numerous reference counting, cyclic GC and error path memory issues
+   in the C extension.
+-  Working DIGEST-MD5 confidentiality layer with OpenSSL 3 in the bundled
+   wheels. (Part of PR #116)
+-  Typos in the documentation and the docstrings. (Including PR #106, thanks
+   to @jakubiakfr)
+
+
 [1.5.5 - 2026-02-18]
 --------------------
 
