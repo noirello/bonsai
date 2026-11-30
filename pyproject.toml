@@ -96,7 +96,7 @@ test-command = "python -c 'import bonsai; print(bonsai.get_vendor_info())' && py
 
 [tool.poetry]
 requires-poetry = '>2.2'
-version = '1.5.5'
+version = '1.6.0'
 
 [tool.pytest.ini_options]
 markers = [
